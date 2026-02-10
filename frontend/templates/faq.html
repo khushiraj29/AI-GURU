@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ - AI GURU</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <h1 class="logo">🎓 AI GURU</h1>
+      <p class="tagline">Your Intelligent Study Companion for Competitive Exams</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+      
+      <div class="faq-item">
+        <h3 class="faq-question" onclick="toggleAnswer(this)">
+          ❓ What is AI GURU?
+        </h3>
+        <div class="faq-answer">
+          <p>
+            AI GURU is an intelligent educational assistant designed for students preparing for competitive exams.
+            It provides instant, clear answers to academic questions across Physics, Chemistry, Mathematics, and Biology.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question" onclick="toggleAnswer(this)">
+          ❓ Who should use AI GURU?
+        </h3>
+        <div class="faq-answer">
+          <p>
+            AI GURU is ideal for:
+          </p>
+          <ul>
+            <li>11th and 12th-grade students</li>
+            <li>JEE (Main & Advanced) aspirants</li>
+            <li>NEET aspirants</li>
+            <li>State board exam students</li>
+            <li>Anyone seeking clear academic explanations</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question" onclick="toggleAnswer(this)">
+          ❓ What subjects does AI GURU cover?
+        </h3>
+        <div class="faq-answer">
+          <p>
+            AI GURU provides comprehensive coverage of:
+          </p>
+          <ul>
+            <li><strong>Physics:</strong> Kinematics, Dynamics, Work-Energy, Electrostatics, etc.</li>
+            <li><strong>Chemistry:</strong> Atomic Structure, Bonding, Periodic Table, etc.</li>
+            <li><strong>Mathematics:</strong> Calculus, Trigonometry, Quadratic Equations, etc.</li>
+            <li><strong>Biology:</strong> Cell Biology, Genetics, Human Physiology, etc.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question" onclick="toggleAnswer(this)">
+          ❓ How accurate are the answers?
+        </h3>
+        <div class="faq-answer">
+          <p>
+            AI GURU provides answers with a confidence score. All answers are backed by a comprehensive knowledge base
+            and are verified against educational standards. However, we recommend cross-referencing with your textbooks
+            and teachers for critical information.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question" onclick="toggleAnswer(this)">
+          ❓ What do the difficulty levels mean?
+        </h3>
+        <div class="faq-answer">
+          <p>
+            <strong>Beginner:</strong> Simple explanations with basic concepts, ideal for initial learning.
+          </p>
+          <p>
+            <strong>Intermediate:</strong> Detailed explanations with formulas and examples, suitable for regular study.
+          </p>
+          <p>
+            <strong>Advanced:</strong> In-depth analysis with complex derivations, perfect for competitive exam preparation.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question" onclick="toggleAnswer(this)">
+          ❓ Why is my question not being answered correctly?
+        </h3>
+        <div class="faq-answer">
+          <p>
+            For better results:
+          </p>
+          <ul>
+            <li>Be specific with your question</li>
+            <li>Use proper technical terms</li>
+            <li>Avoid ambiguous wording</li>
+            <li>Keep questions focused on one topic</li>
+            <li>Rephrase if the answer seems incorrect</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question" onclick="toggleAnswer(this)">
+          ❓ How long does it take to get an answer?
+        </h3>
+        <div class="faq-answer">
+          <p>
+            Most questions are answered within 100-500ms. The response time depends on question complexity
+            and server load. You can see the exact response time in the answer metadata.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question" onclick="toggleAnswer(this)">
+          ❓ Is my question history stored?
+        </h3>
+        <div class="faq-answer">
+          <p>
+            Yes, your last 10 questions are stored in your browser's local storage. This allows you to quickly
+            re-ask previous questions. The history is private and never sent to any server.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question" onclick="toggleAnswer(this)">
+          ❓ Can I use AI GURU for online exams?
+        </h3>
+        <div class="faq-answer">
+          <p>
+            AI GURU is designed as a study aid and learning tool. We recommend using it to:
+          </p>
+          <ul>
+            <li>Prepare for exams</li>
+            <li>Clarify concepts</li>
+            <li>Practice problem-solving</li>
+            <li>Understand difficult topics</li>
+          </ul>
+          <p>
+            Academic integrity policies vary by institution, so always check your exam guidelines.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question" onclick="toggleAnswer(this)">
+          ❓ How can I improve my exam performance?
+        </h3>
+        <div class="faq-answer">
+          <p>
+            Tips for best results:
+          </p>
+          <ul>
+            <li>Use beginner level to grasp basic concepts</li>
+            <li>Progress to advanced level for deep understanding</li>
+            <li>Practice with actual exam questions</li>
+            <li>Review the exam tips provided with answers</li>
+            <li>Study consistently and track your progress</li>
+            <li>Combine AI GURU with traditional study materials</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question" onclick="toggleAnswer(this)">
+          ❓ Is AI GURU free to use?
+        </h3>
+        <div class="faq-answer">
+          <p>
+            Yes, AI GURU is completely free to use! No registration or payment required.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-section">
+        <h3>Still have questions?</h3>
+        <p>
+          For more help or to report issues, please contact our support team.
+        </p>
+        <a href="/" class="btn-primary">Back to AI GURU</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 AI GURU - Intelligent Educational Assistant | Engineering Project</p>
+  </footer>
+
+  <script>
+    /**
+     * Toggle FAQ answers
+     */
+    function toggleAnswer(element) {
+      const faqItem = element.parentElement;
+      const answer = faqItem.querySelector('.faq-answer');
+
+      if (faqItem.classList.contains('open')) {
+        faqItem.classList.remove('open');
+        answer.style.maxHeight = '0';
+      } else {
+        // Close other open items
+        document.querySelectorAll('.faq-item.open').forEach((item) => {
+          item.classList.remove('open');
+          item.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+
+        // Open this item
+        faqItem.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    }
+  </script>
+
+  <style>
+    .faq-section {
+      background: white;
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .faq-section h2 {
+      color: #4f46e5;
+      font-size: 2em;
+      margin-bottom: 30px;
+      border-bottom: 3px solid #4f46e5;
+      padding-bottom: 15px;
+    }
+
+    .faq-item {
+      margin-bottom: 15px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+      padding: 20px;
+      margin: 0;
+      cursor: pointer;
+      font-size: 1.1em;
+      color: #1f2937;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+
+    .faq-question:hover {
+      background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+      color: #4f46e5;
+    }
+
+    .faq-item.open .faq-question {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: white;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 20px;
+    }
+
+    .faq-item.open .faq-answer {
+      padding: 20px;
+    }
+
+    .faq-answer p {
+      color: #1f2937;
+      margin-bottom: 15px;
+      line-height: 1.8;
+    }
+
+    .faq-answer ul {
+      margin-left: 25px;
+      margin-bottom: 15px;
+    }
+
+    .faq-answer li {
+      color: #1f2937;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .contact-section {
+      margin-top: 40px;
+      padding: 30px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #f3e8ff 100%);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .contact-section h3 {
+      color: #4f46e5;
+      font-size: 1.3em;
+      margin-bottom: 10px;
+    }
+
+    .contact-section p {
+      color: #6b7280;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 12px 30px;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .faq-section {
+        padding: 20px;
+      }
+
+      .faq-section h2 {
+        font-size: 1.5em;
+      }
+
+      .faq-question {
+        font-size: 1em;
+        padding: 15px;
+      }
+    }
+  </style>
+</body>
+</html>

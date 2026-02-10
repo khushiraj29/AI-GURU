@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI GURU - Learning Gamified</title>
+  <link rel="stylesheet" href="/static/gamified.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Header with User Profile -->
+  <header class="header-gamified">
+    <div class="header-left">
+      <h1 class="logo-gamified">🎓 AI GURU</h1>
+      <p class="tagline-gamified">Master 11th & 12th Standard - Learn, Quiz, Compete!</p>
+    </div>
+    
+    <div class="header-right">
+      <button class="profile-btn" onclick="toggleProfileMenu()">
+        <span class="user-name" id="userName">Student</span>
+        <span class="profile-icon">👤</span>
+      </button>
+      <div class="profile-menu" id="profileMenu" style="display:none">
+        <div class="menu-item" onclick="editProfile()">Edit Profile</div>
+        <div class="menu-item" onclick="viewStats()">My Statistics</div>
+        <div class="menu-item" onclick="viewAchievements()">Achievements</div>
+        <div class="menu-item" onclick="logout()">Logout</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard -->
+  <main class="dashboard-container">
+    <!-- Left Sidebar - User Stats -->
+    <aside class="sidebar-gamified">
+      <div class="stat-card streak-card">
+        <div class="stat-label">🔥 Current Streak</div>
+        <div class="stat-value" id="currentStreak">0</div>
+        <div class="stat-sublabel">Days</div>
+        <div class="streak-progress">
+          <div class="progress-bar" style="width: 45%"></div>
+        </div>
+      </div>
+
+      <div class="stat-card points-card">
+        <div class="stat-label">⭐ Total Points</div>
+        <div class="stat-value" id="totalPoints">0</div>
+        <div class="stat-sublabel">Points Earned</div>
+      </div>
+
+      <div class="stat-card questions-card">
+        <div class="stat-label">📚 Questions Asked</div>
+        <div class="stat-value" id="questionsAsked">0</div>
+        <div class="stat-sublabel">Learning Progress</div>
+      </div>
+
+      <div class="stat-card rank-card">
+        <div class="stat-label">🏆 Your Rank</div>
+        <div class="stat-value" id="userRank">--</div>
+        <div class="stat-sublabel">on Leaderboard</div>
+      </div>
+
+      <div class="achievements-preview">
+        <h3>🎖️ Recent Achievements</h3>
+        <div class="achievements-list" id="achievementsList">
+          <p class="no-achievements">Earn achievements to unlock!</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center - Main Chat & Daily Quiz -->
+    <section class="main-content-gamified">
+      <!-- Tabs -->
+      <div class="content-tabs">
+        <button class="tab-btn active" onclick="switchTab('chat')">💬 Ask Guru</button>
+        <button class="tab-btn" onclick="switchTab('daily-quiz')">📝 Daily Quiz</button>
+        <button class="tab-btn" onclick="switchTab('leaderboard')">🏅 Leaderboard</button>
+      </div>
+
+      <!-- Chat Tab -->
+      <div id="chat-tab" class="tab-content active">
+        <div class="difficulty-selector">
+          <label>📊 Difficulty Level:</label>
+          <select id="difficulty" class="difficulty-dropdown">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate" selected>Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <textarea 
+            id="question" 
+            class="question-input-gamified"
+            placeholder="Ask questions about Physics, Chemistry, Maths, or Biology (11th-12th Standard)... 🎯"
+            maxlength="500"
+          ></textarea>
+          <div class="character-count">
+            <span id="char-count">0</span>/500
+          </div>
+        </div>
+
+        <button id="askBtn" class="ask-button-gamified" onclick="askGuru()">
+          🚀 Ask Guru
+        </button>
+
+        <div id="status" class="status-message"></div>
+
+        <div id="answer-container" class="answer-container-gamified">
+          <div id="answer" class="answer-box-gamified"></div>
+          <div id="metadata" class="metadata-box-gamified"></div>
+          <div class="answer-actions">
+            <button onclick="addToFavorite()" class="action-btn">❤️ Save</button>
+            <button onclick="shareAnswer()" class="action-btn">📤 Share</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Quiz Tab -->
+      <div id="daily-quiz-tab" class="tab-content">
+        <div class="quiz-selector">
+          <h2>📝 Daily Quiz</h2>
+          <p class="quiz-subtitle">Complete daily quizzes to earn bonus points and streak!</p>
+          
+          <div class="subject-buttons">
+            <button class="subject-btn" onclick="loadQuiz('physics_class_11')">⚛️ Physics 11</button>
+            <button class="subject-btn" onclick="loadQuiz('chemistry_class_11')">🧪 Chemistry 11</button>
+            <button class="subject-btn" onclick="loadQuiz('mathematics_class_11')">📐 Maths 11</button>
+            <button class="subject-btn" onclick="loadQuiz('biology_class_11')">🧬 Biology 11</button>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="quiz-container" style="display:none">
+          <div class="quiz-progress">
+            <div class="progress-bar-quiz" id="quizProgress"></div>
+          </div>
+
+          <div id="quiz-question" class="quiz-question">
+            <!-- Quiz content loaded here -->
+          </div>
+
+          <div id="quiz-options" class="quiz-options">
+            <!-- Options loaded here -->
+          </div>
+
+          <button id="submitQuizBtn" class="submit-quiz-btn" onclick="submitQuizAnswer()">
+            Submit Answer
+          </button>
+
+          <div id="quiz-result" class="quiz-result" style="display:none">
+            <!-- Result shown here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaderboard Tab -->
+      <div id="leaderboard-tab" class="tab-content">
+        <div class="leaderboard-container">
+          <div class="leaderboard-tabs">
+            <button class="lb-tab-btn active" onclick="switchLeaderboard('points')">
+              ⭐ Top Points
+            </button>
+            <button class="lb-tab-btn" onclick="switchLeaderboard('streak')">
+              🔥 Top Streaks
+            </button>
+          </div>
+
+          <div id="points-leaderboard" class="leaderboard-content active">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Name</th>
+                  <th>⭐ Points</th>
+                  <th>🔥 Streak</th>
+                  <th>📚 Questions</th>
+                </tr>
+              </thead>
+              <tbody id="pointsLeaderboardBody">
+                <!-- Leaderboard data loaded here -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="streak-leaderboard" class="leaderboard-content">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Name</th>
+                  <th>🔥 Current Streak</th>
+                  <th>🏆 Best Streak</th>
+                  <th>⭐ Points</th>
+                </tr>
+              </thead>
+              <tbody id="streakLeaderboardBody">
+                <!-- Streak leaderboard data loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Sidebar - Quick Stats & Tips -->
+    <aside class="sidebar-right-gamified">
+      <div class="daily-challenge">
+        <h3>🎯 Daily Challenge</h3>
+        <p class="challenge-text">Complete 3 questions today!</p>
+        <div class="challenge-progress">
+          <div class="progress-bar" style="width: 33%"></div>
+        </div>
+        <p class="challenge-counter"><span id="dailyCount">0</span>/3</p>
+      </div>
+
+      <div class="tips-card">
+        <h3>💡 Quick Tips</h3>
+        <ul class="tips-mini">
+          <li>Ask specific questions for better answers</li>
+          <li>Use technical terms when applicable</li>
+          <li>Complete daily quizzes to earn points</li>
+          <li>Maintain your learning streak</li>
+          <li>Help others on leaderboard</li>
+        </ul>
+      </div>
+
+      <div class="next-milestone">
+        <h3>🎖️ Next Milestone</h3>
+        <p id="nextMilestone">Earn 50 more points!</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal for Profile -->
+  <div id="profileModal" class="modal" style="display:none">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('profileModal')">&times;</span>
+      <h2>My Profile</h2>
+      <div class="profile-form">
+        <input type="text" id="profileName" placeholder="Your Name" />
+        <input type="email" id="profileEmail" placeholder="Your Email" />
+        <select id="profileClass">
+          <option>11th Standard</option>
+          <option>12th Standard</option>
+        </select>
+        <select id="profileStream">
+          <option>Science (PCB - NEET)</option>
+          <option>Science (PCM - JEE)</option>
+        </select>
+        <button onclick="saveProfile()" class="save-btn">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/static/utils.js"></script>
+  <script src="/static/config.js"></script>
+  <script src="/static/gamified.js"></script>
+</body>
+</html>

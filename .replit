@@ -1,0 +1,2 @@
+run = "python backend/app.py"
+language = "python3"

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI GURU - Intelligent Educational Assistant</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Header Section -->
+  <header class="header">
+    <div class="header-content">
+      <h1 class="logo">🎓 AI GURU</h1>
+      <p class="tagline">Your Intelligent Study Companion for Competitive Exams</p>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+    <!-- Difficulty Level Selector -->
+    <div class="difficulty-selector">
+      <label for="difficulty">Difficulty Level:</label>
+      <select id="difficulty" class="difficulty-dropdown">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate" selected>Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </div>
+
+    <!-- Chat Interface -->
+    <section class="chat-section">
+      <!-- Question Input Area -->
+      <div class="input-group">
+        <textarea 
+          id="question" 
+          class="question-input"
+          placeholder="Ask your question here... (e.g., 'What is Newton's second law?')"
+          maxlength="500"
+        ></textarea>
+        <div class="character-count">
+          <span id="char-count">0</span>/500
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button id="askBtn" class="ask-button" onclick="askGuru()">
+        <span class="button-text">Ask Guru 🚀</span>
+      </button>
+
+      <!-- Status Indicator -->
+      <div id="status" class="status-message"></div>
+
+      <!-- Answer Display Area -->
+      <div id="answer-container" class="answer-container">
+        <div id="answer" class="answer-box"></div>
+        <div id="metadata" class="metadata-box"></div>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section">
+      <h3>Recent Questions</h3>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+
+    <!-- Quick Tips Section -->
+    <section class="tips-section">
+      <h3>📚 Quick Tips</h3>
+      <ul class="tips-list">
+        <li>Be specific with your questions for better answers</li>
+        <li>Use technical terms when applicable</li>
+        <li>Adjust difficulty level based on your understanding</li>
+        <li>Review exam tips provided with answers</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 AI GURU - Intelligent Educational Assistant | Engineering Project</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/static/utils.js"></script>
+  <script src="/static/config.js"></script>
+  <script src="/static/script.js"></script>
+</body>
+</html>
